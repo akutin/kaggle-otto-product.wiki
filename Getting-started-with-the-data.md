@@ -13,9 +13,11 @@ Install the engine in R and load the library
     library(h2o)
 
 Start H<sub>2</sub> server:
+
     h2o.init(ip = "localhost", port = 54321, startH2O = TRUE, nthreads = -1)
 
 Load data from R to H<sub>2</sub>O:
+
     train.h2o <- as.h2o(train)
 
 

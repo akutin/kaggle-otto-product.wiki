@@ -1,3 +1,14 @@
+# Parameters
+
+Parameter | Value | Comment
+---|---|---
+activation | TanhWithDropout |
+input_dropout_ratio | 0.01 | % of inputs dropout
+hidden_dropout_ratios | c(0.02,0.02,0.02) | % for nodes dropout
+balance_classes | TRUE |
+hidden |c(50,50,50)|hidden layers
+epochs | 50 |
+
 ## Train set
 
 Actual|Class_1 |Class_2 |Class_3 |Class_4 |Class_5 |Class_6 |Class_7 |Class_8 |Class_9  |Error|  Rate

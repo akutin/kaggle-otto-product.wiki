@@ -1,10 +1,11 @@
+## Initial run
 # Parameters
 
 Parameter | Value | Comment
 ---|---|---
 activation | "Rectifier"
 balance_classes | FALSE 
-hidden | c(75,75,75) | three layers of 50 nodes
+hidden | c(75,75,75) | three layers of nodes
 epochs|50
 
 ## Train set
@@ -38,18 +39,15 @@ Class_9|  56|  19|   0|   4|   1|  47|  10|  29| 758 | 0.1797 |  166 / 924
 Totals|  342|3318|1383| 432| 517|2823| 549|1607| 907 | **0.2223** | 2,640 / 11,878
 
 ## Decrease number of nodes
-product.model <- h2o.deeplearning(x = 1:93,  # column numbers for predictors
-                   y = 94,   # column number for label
-                   training_frame = product.h2o.train, # data in H2O format
-                   activation = "Rectifier", # or 'Tanh'
-                   input_dropout_ratio = 0.01, # % of inputs dropout
-                   hidden_dropout_ratios = c(0.01,0.01,0.01), # % for nodes dropout
-                   balance_classes = TRUE, 
-                   hidden = c(30,50,30), # three layers of 50 nodes
-                   epochs = 50) # max. no. of epochs
+Parameter | Value | Comment
+---|---|---
+activation | "Rectifier"
+balance_classes | FALSE 
+hidden | c(30,50,30) | three layers of nodes
+epochs|50
 
-Confusion Matrix: vertical: actual; across: predicted
-        Class_1 Class_2 Class_3 Class_4 Class_5 Class_6 Class_7 Class_8 Class_9  Error             Rate
+## Train set
+<pre>
 Class_1     826      33       6       0       4      97      43     274     276 0.4702 =    733 / 1,559
 Class_2      13   11073    1623     121      19      37     110      37      21 0.1518 = 1,981 / 13,054
 Class_3       9    2638    3578      77       1      18     120      25       6 0.4472 =  2,894 / 6,472
@@ -60,9 +58,10 @@ Class_7      39     170     123      22       9     143    1629     122      20 
 Class_8      42      35      27       0       2      87      42    6540      49 0.0416 =    284 / 6,824
 Class_9      99      48       7       2       2     101      12     183    3577 0.1126 =    454 / 4,031
 Totals     1064   14781    5700    1300    2222   11336    2113    7426    4058 0.1749 = 8,746 / 50,000
-> h2o.confusionMatrix(product.model, product.h2o.test)
-Confusion Matrix: vertical: actual; across: predicted
-        Class_1 Class_2 Class_3 Class_4 Class_5 Class_6 Class_7 Class_8 Class_9  Error             Rate
+</pre>
+
+## Test set
+<pre>
 Class_1     173       3       1       0       1      27      13      87      65 0.5324 =      197 / 370
 Class_2       4    2500     445      39       9       6      36      19      10 0.1851 =    568 / 3,068
 Class_3       3     730     714      29       0       5      45       6       0 0.5339 =    818 / 1,532
@@ -73,3 +72,4 @@ Class_7      10      33      40      10       3      47     376      39       4 
 Class_8      23      13       8       0       0      41      12    1522      21 0.0720 =    118 / 1,640
 Class_9      46      20       2       0       1      40       6      55     754 0.1840 =      170 / 924
 Totals      274    3525    1312     270     516    2763     539    1781     898 0.2170 = 2,578 / 11,878
+</pre>
